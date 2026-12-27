@@ -7,7 +7,7 @@ import { E, LogoMark, pad } from "./parts";
 
 /* First impression: the photo behind the headline and the one on the intro card. */
 export const HERO_BG = "/gym/members.jpg";
-export const INTRO_PHOTO = { src: "/gym/floor.jpg", pos: "50% 55%" };
+export const INTRO_PHOTO = { src: "/gym/train-harder.jpg", pos: "0% 30%" };
 
 /* The two photo cards that fan out from behind the intro card. */
 export const FAN = [
@@ -135,18 +135,7 @@ export function IntroCard() {
     <div className="absolute inset-0 overflow-hidden bg-black">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={INTRO_PHOTO.src} alt="" style={{ objectPosition: INTRO_PHOTO.pos }} className="absolute inset-0 size-full object-cover [animation:kenburns_9s_ease-in-out_infinite_alternate]" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-black/45" />
-      {/* round badge and the offer, top */}
-      <div className="absolute inset-x-0 top-0 flex items-start justify-between p-4 @max-[240px]:p-2.5">
-        <motion.span initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} transition={{ delay: 1.1, type: "spring", stiffness: 220, damping: 16 }}
-          className="grid size-16 @max-[240px]:size-10 place-items-center rounded-full ring-2 ring-black/40 shadow-[0_10px_30px_rgba(0,0,0,.5)]">
-          <LogoMark className="size-full" />
-        </motion.span>
-        <motion.span initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.3, duration: 0.6, ease: E }}
-          className="flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-3.5 py-2 text-[13px] font-extrabold whitespace-nowrap text-black @max-[240px]:px-2.5 @max-[240px]:py-1 @max-[240px]:text-[10px]">
-          <Icon name="flame" size={13} /> 100% off admission
-        </motion.span>
-      </div>
+      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-transparent" />
       {/* name and the facts people ask first */}
       <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-5 @max-[240px]:gap-2 @max-[240px]:p-3">
         <div>
@@ -154,6 +143,8 @@ export function IntroCard() {
           <p className="mt-2 text-[12px] font-semibold tracking-[0.1em] text-white/75 uppercase @max-[240px]:mt-1 @max-[240px]:text-[9px]">Shahjadpur · Natural gains · Since {gym.since}</p>
         </div>
         <div className="flex flex-wrap gap-2 @max-[240px]:hidden">
+          <motion.span initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.3, duration: 0.5, ease: E }}
+            className="flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-3 py-1.5 text-[12px] font-extrabold text-black"><Icon name="flame" size={12} /> 100% off admission</motion.span>
           {[`${gym.followers} on Facebook`, "Free trainer", `Open ${gym.hours.open.replace(":00", "")}–${gym.hours.close.replace(":00", "")}`].map((t, i) => (
             <motion.span key={t} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4 + i * 0.1, duration: 0.5, ease: E }}
               className="rounded-full bg-white/12 px-3 py-1.5 text-[12px] font-bold text-white ring-1 ring-white/15 backdrop-blur-md">{t}</motion.span>
