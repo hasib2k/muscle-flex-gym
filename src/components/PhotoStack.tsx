@@ -7,7 +7,7 @@ import { E, LogoMark, pad } from "./parts";
 
 /* First impression: the photo behind the headline and the one on the intro card. */
 export const HERO_BG = "/gym/members.jpg";
-export const INTRO_PHOTO = { src: "/gym/train-harder.jpg", pos: "0% 30%" };
+export const INTRO_PHOTO = { src: "/gym/deadlift.jpg", pos: "62% 35%" };
 
 /* The two photo cards that fan out from behind the intro card. */
 export const FAN = [

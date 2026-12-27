@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { Acc } from "./Acc";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
 import { gallery, gym, offer, services } from "@/content/gym";
 import { Icon, type IconName } from "./icons";
@@ -89,11 +90,11 @@ export function Programs() {
         <h2 className="display text-[clamp(40px,6vw,96px)]"><SplitWords text="Programs" /></h2>
         <p className="max-w-[28em] text-[16px] text-[var(--muted-paper)]">Strength, CrossFit and boxing, each with a customized workout plan, a diet plan and a free trainer.</p>
       </div>
-      <div className="acc flex flex-col gap-3">
+      <Acc className="flex flex-col gap-3">
         {services.map((f, i) => (
-          <details key={f.title} name="program" open={i === 0} className="group rounded-[28px] bg-white text-[var(--on-paper)] transition-colors hover:bg-[#fbfbfb]">
+          <details key={f.title} open={i === 0} className={`group rounded-[28px] ${i === 0 ? "is-open" : ""} bg-white text-[var(--on-paper)] transition-colors hover:bg-[#fbfbfb]`}>
             <summary className="flex items-center gap-4 p-4 md:gap-6 md:p-5">
-              <Tile icon={ICONS[i]} className="size-12 transition-transform duration-500 group-open:rotate-[-8deg] md:size-16" size={24} />
+              <Tile icon={ICONS[i]} className="size-12 transition-transform duration-500 group-[.is-open]:rotate-[-8deg] md:size-16" size={24} />
               <h3 className="display flex-1 text-[clamp(20px,3.6vw,56px)]">{f.title}</h3>
               <span className="display text-[clamp(24px,3.6vw,56px)] text-black/10">{pad(i + 1)}</span>
             </summary>
@@ -128,7 +129,7 @@ export function Programs() {
             </div>
           </details>
         ))}
-      </div>
+      </Acc>
     </Panel>
   );
 }
@@ -224,7 +225,7 @@ export function Floor() {
       <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1.2fr)]">
         <h2 className="display text-[clamp(30px,3.6vw,56px)]"><SplitWords text="No pain no gain" /></h2>
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <Photo src="/gym/deadlift.jpg" className="aspect-[4/5] rounded-[28px] bg-black" />
+          <Photo src="/gym/train-harder.jpg" pos="0% 50%" className="aspect-[4/5] rounded-[28px] bg-black" />
         </div>
         <div className="flex flex-col gap-6">
           <p className="text-[16px] leading-[1.75] text-[var(--muted-paper)]">
@@ -588,9 +589,9 @@ export function Zones() {
   return (
     <Panel tone="paper" id="zones" className="px-5 pt-16 pb-24 md:px-10 md:pt-20" label="Zones">
       <Label tone="paper" icon="grid">Inside Muscle Flex</Label>
-      <div className="acc mt-6">
+      <Acc className="mt-6">
         {rows.map((c, i) => (
-          <details key={c.k} name="zones" open={i === 0} className="border-b border-black/10">
+          <details key={c.k} open={i === 0} className={`border-b border-black/10 ${i === 0 ? "is-open" : ""}`}>
             <summary className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-5 md:grid-cols-[minmax(0,0.9fr)_minmax(0,0.6fr)_minmax(0,1.3fr)_auto] md:py-7">
               <span className="display text-[clamp(32px,4.6vw,72px)]">{c.k}</span>
               <span className="display hidden text-[clamp(32px,4.6vw,72px)] text-black/10 md:block">{pad(i + 1)}</span>
@@ -611,7 +612,7 @@ export function Zones() {
             </div>
           </details>
         ))}
-      </div>
+      </Acc>
     </Panel>
   );
 }
@@ -638,9 +639,9 @@ export function Faq() {
             <a href={gym.phoneHref} className="pill pill-accent"><Icon name="phone" size={16} /> Call the front desk</a>
           </div>
         </div>
-        <div className="acc">
+        <Acc>
           {items.map((it) => (
-            <details key={it.q} name="faq" className="border-b border-white/10">
+            <details key={it.q} className="border-b border-white/10">
               <summary className="flex items-center justify-between gap-6 py-5 text-[clamp(16px,1.5vw,21px)] font-extrabold uppercase transition-colors hover:text-[var(--accent)]">
                 {it.q}
                 <span className="plus grid size-8 shrink-0 place-items-center transition-transform duration-300"><Icon name="plus" size={18} /></span>
@@ -648,7 +649,7 @@ export function Faq() {
               <p className="max-w-[44em] pb-6 text-[16px] leading-[1.7] text-[var(--muted)]">{it.a}</p>
             </details>
           ))}
-        </div>
+        </Acc>
       </div>
     </Panel>
   );
