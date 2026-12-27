@@ -195,7 +195,7 @@ export function WhatsAppForm({ cta, placeholder, dark = true, message }: { cta: 
         className={`h-14 w-full min-w-0 shrink-0 rounded-full px-6 text-[16px] sm:h-12 sm:flex-1 sm:text-[15px] outline-none transition-shadow focus:shadow-[0_0_0_2px_var(--accent)] ${
           dark
             ? "bg-[var(--card)] text-[var(--text)] placeholder:text-[var(--faint)]"
-            : "bg-black/10 text-[var(--accent-on)] placeholder:text-[var(--accent-on)]/55 focus:shadow-[0_0_0_2px_var(--accent-on)]"
+            : "bg-white text-black placeholder:text-black/50 shadow-[0_8px_24px_-12px_rgba(0,0,0,.5)] focus:shadow-[0_0_0_3px_rgba(0,0,0,.85)]"
         }`}
       />
       <button type="submit" className={`pill ${dark ? "pill-accent" : "pill-dark"}`}>

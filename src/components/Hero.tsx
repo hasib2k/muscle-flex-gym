@@ -2,7 +2,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 import { Icon, type IconName } from "./icons";
-import { E, LogoMark, useMedia, useReduced } from "./parts";
+import { E, useMedia, useReduced } from "./parts";
 import { gym } from "@/content/gym";
 import { FAN, HERO_BG, IntroCard } from "./PhotoStack";
 import { scrollToY } from "./Chrome";
@@ -24,8 +24,8 @@ function Headline({ className = "", animate = true }: { className?: string; anim
             if (w === "tile")
               return (
                 <motion.span key={w} initial={animate ? { scale: 0, rotate: -30 } : false} animate={{ scale: 1, rotate: 0 }} transition={{ delay: d + 0.3, type: "spring", stiffness: 260, damping: 16 }}
-                  className="inline-grid size-[0.9em] place-items-center rounded-[22%] bg-[#1b1b1b]">
-                  <LogoMark className="h-[78%] w-auto" />
+                  className="inline-grid size-[0.9em] place-items-center rounded-[22%] bg-[var(--accent)] text-black shadow-[0_10px_30px_-8px_rgba(255,43,43,.6)]">
+                  <Icon name="flame" size={40} className="h-[52%] w-auto" />
                 </motion.span>
               );
             if (w === "hex")

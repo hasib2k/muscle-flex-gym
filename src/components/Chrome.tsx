@@ -183,16 +183,22 @@ export function Loader() {
           initial={{ clipPath: "inset(0 0 0% 0)" }}
           transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
         >
-          <div aria-hidden="true" className="absolute top-1/2 left-1/2 size-[60vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--accent)] opacity-[0.12] blur-[120px]" />
+          {/* soft glow: a many-stop radial gradient instead of a heavy blur, so phones show no banding rings */}
+          <div aria-hidden="true" className="absolute top-1/2 left-1/2 size-[130vmin] -translate-x-1/2 -translate-y-1/2 rounded-full"
+            style={{ background: "radial-gradient(circle, rgba(255,43,43,.20) 0%, rgba(255,43,43,.15) 12%, rgba(255,43,43,.10) 22%, rgba(255,43,43,.065) 32%, rgba(255,43,43,.04) 42%, rgba(255,43,43,.02) 52%, rgba(255,43,43,.008) 62%, rgba(255,43,43,0) 72%)" }} />
           <motion.div
-            initial={{ rotateY: -90, scale: 0.6, opacity: 0 }}
-            animate={{ rotateY: [-90, 0, 360], scale: 1, opacity: 1 }}
-            transition={{ duration: 1.8, ease: E, times: [0, 0.45, 1] }}
+            initial={{ rotateY: -35, scale: 0.7, opacity: 0 }}
+            animate={{ rotateY: 0, scale: [0.7, 1.04, 1], opacity: 1 }}
+            transition={{ duration: 1.1, ease: E }}
             style={{ transformPerspective: 800 }}
-            className="relative"
+            className="relative grid place-items-center"
           >
+            {/* thin spinning arc around the badge */}
+            <motion.span aria-hidden="true" animate={{ rotate: 360 }} transition={{ duration: 1.6, repeat: Infinity, ease: "linear" }}
+              className="absolute -inset-3 rounded-full [background:conic-gradient(from_0deg,transparent_0deg,rgba(255,43,43,.35)_120deg,#ff2b2b_290deg,#ffe0e0_352deg,transparent_360deg)] [mask:radial-gradient(farthest-side,transparent_calc(100%-3px),#000_calc(100%-3px))] drop-shadow-[0_0_10px_rgba(255,43,43,.6)]" />
+            <span aria-hidden="true" className="absolute -inset-3 rounded-full ring-1 ring-white/[.06]" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/gym/logo-full.png" alt="" className="w-[min(44vw,220px)] rounded-full drop-shadow-[0_30px_60px_rgba(255,43,43,.25)]" />
+            <img src="/gym/logo-full.png" alt="" className="relative w-[min(44vw,220px)] rounded-full shadow-[0_24px_60px_-12px_rgba(0,0,0,.9)]" />
           </motion.div>
           <div className="absolute inset-x-0 bottom-8 flex items-end justify-between px-6 md:px-10">
             <span className="display text-[13px] text-white/60">Muscle Flex Gym · Shahjadpur</span>

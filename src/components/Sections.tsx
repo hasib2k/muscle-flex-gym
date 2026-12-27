@@ -224,7 +224,7 @@ export function Floor() {
       <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1.2fr)]">
         <h2 className="display text-[clamp(30px,3.6vw,56px)]"><SplitWords text="No pain no gain" /></h2>
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <Photo src="/gym/floor.jpg" className="aspect-[4/5] rounded-[28px] bg-black" />
+          <Photo src="/gym/deadlift.jpg" className="aspect-[4/5] rounded-[28px] bg-black" />
         </div>
         <div className="flex flex-col gap-6">
           <p className="text-[16px] leading-[1.75] text-[var(--muted-paper)]">
@@ -247,7 +247,7 @@ export function Floor() {
       <div className="mt-20 grid gap-10 border-t border-black/10 pt-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1.2fr)]">
         <h2 className="display text-[clamp(30px,3.6vw,56px)]"><SplitWords text="What's on the floor" /></h2>
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <Photo src="/gym/dumbbells.jpg" className="aspect-[4/5] rounded-[28px] bg-black" />
+          <Photo src="/gym/dumbbells-logo.jpg" className="aspect-[4/5] rounded-[28px] bg-black" />
         </div>
         <div className="flex flex-col gap-6">
           <p className="text-[16px] leading-[1.75] text-[var(--muted-paper)]">Everything for strength, size and conditioning, from the dumbbell rack to the turf.</p>
@@ -297,9 +297,9 @@ export function Bait() {
       </div>
       <div className="mt-10 grid gap-4 px-4 md:px-6 lg:grid-cols-2">
         <Rise className="flex flex-col gap-4">
-          <button type="button" onClick={() => open(gi("/gym/family.jpg"))} aria-label="Open the gym gallery" className="group relative aspect-[16/9] overflow-hidden rounded-[28px] bg-black">
+          <button type="button" onClick={() => open(gi("/gym/mural.jpg"))} aria-label="Open the gym gallery" className="group relative aspect-[16/9] overflow-hidden rounded-[28px] bg-black">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/gym/family.jpg" alt="" className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+            <img src="/gym/train-together.jpg" alt="" className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
             <span className="absolute inset-0 grid place-items-center">
               <span className="grid size-20 place-items-center rounded-full bg-[var(--accent)] text-black shadow-[0_10px_40px_rgba(0,0,0,.4)] transition-transform duration-500 group-hover:scale-110">
                 <Icon name="grid" size={26} />
